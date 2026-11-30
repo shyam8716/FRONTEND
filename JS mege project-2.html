@@ -1,0 +1,127 @@
+<html>
+  <head>
+    <title>Digital clock</title>
+    <style>
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #090979, #020024, #00d4ff);
+  background-size: 300% 300%;
+  animation: bgAnimation 8s ease infinite;
+  font-family: Arial, sans-serif;
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 35px 45px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: clockEnter 1s ease-out;
+}
+
+.clock:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 45px rgba(0, 212, 255, 0.5);
+}
+
+.clock div {
+  font-size: 55px;
+  font-weight: 700;
+  color: #00f7ff;
+  text-shadow: 0 0 10px #00f7ff, 0 0 25px #00f7ff;
+  transition: all 0.3s ease;
+  animation: numberGlow 2s ease-in-out infinite alternate;
+}
+
+.clock span {
+  font-size: 50px;
+  color: white;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes bgAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes clockEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.5) translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes numberGlow {
+  from {
+    text-shadow: 0 0 5px #00f7ff;
+  }
+  to {
+    text-shadow: 0 0 20px #00f7ff, 0 0 40px #008cff;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="clock">
+      <div id="hr">10</div>
+      <span>:</span>
+      <div id="min">50</div>
+      <span>:</span>
+      <div id="sec">59</div>
+    </div>
+  </body>
+  <script >
+    const hr = document.getElementById("hr");
+const min = document.getElementById("min");
+const sec = document.getElementById("sec");
+var clock = setInterval(function time() {
+  var actual_time = new Date();
+  var hr1 = actual_time.getHours();
+  var min1 = actual_time.getMinutes();
+  var sec1 = actual_time.getSeconds();
+  if (hr1 < 0) {
+    hr1 = "0" + hr1;
+  }
+  if (min1 < 0) {
+    min1 = "0" + min1;
+  }
+  if (sec1 < 0) {
+    sec1 = "0" + sec1;
+  }
+  hr.textContent = hr1;
+  min.textContent = min1;
+  sec.textContent = sec1;
+}, 1000);
+  </script>
