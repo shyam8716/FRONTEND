@@ -1,7 +1,7 @@
 import React from 'react'
 import './Main_Content.css'
 import Projects from './Projects'
-const Project_1 = () => {
+const Main_Content = () => {
   const Header = () => {
     return (
       <div class='Header'>
@@ -158,4 +158,4 @@ const Project_1 = () => {
   )
 }
 
-export default Project_1
+export default Main_Content
