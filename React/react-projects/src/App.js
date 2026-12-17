@@ -1,16 +1,13 @@
-import logo from './logo.svg';
+
 import './App.css';
+
+import Main_Content from './Project_1_Files/Main_Content';
 
 function App() {
   return (
     <div className="App">
-      <iframe
-        src="https://shyam8716.github.io/FRONTEND/"
-        title="My Frontend Website"
-        width="100%"
-        height="800px"
-        style={{ border: "none" }}
-      />
+      <i>HTML + CSS + JS + REACT.JS (Part 1)</i>
+      <Main_Content/>
     </div>
   );
 }
