@@ -1,11 +1,10 @@
-import logo from './logo.svg';
 import './App.css';
-import Main_Content from './Mini_Project_1/Main_Content';
-
+import Registration_form from './Mini Project_2/Registration_form';
 function App() {
   return (
     <div className="App">
-      <Main_Content/>
+      {/* <Main_Content/> */}
+      <Registration_form/>
     </div>
   );
 }
